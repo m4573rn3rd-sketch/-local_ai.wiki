@@ -4,10 +4,23 @@
 
 ---
 
+## Left Conversations & Folders Sidebar (`⌘\`)
+
+`LocalAI.app` includes a resizable, collapsible left panel for organizing all your saved conversations like browser/folder tabs:
+
+- **Folder Tabs Strip:** Switch instantly between **All**, **Unfiled**, and any custom folders you create (`+ Folder` or `⇧⌘N`) with customizable SF Symbol icons and live chat counts.
+- **Drag & Drop Grouping:** Drag any conversation row straight onto a folder tab (or **Unfiled**) to move it, or right-click a conversation → **Move to Folder**.
+- **Search & Sort:** Filter chats by title, model name, or message content, and sort by **Newest First**, **Oldest First**, **Title A–Z**, **Title Z–A**, or **Most Messages**.
+- **Pin, Rename, Export & Delete:** Right-click any chat to **Pin to Top** (pinned chats stay above others in their folder tab), **Rename…**, **Export…**, or **Delete**. Deleting a folder preserves all of its conversations by moving them back to **Unfiled**.
+- **Context-Aware New Chat (`⌘K`):** Starting a new chat while inside a folder tab automatically assigns it to that folder.
+
+---
+
 ## Menu Bar Reference
 
 ### File Menu
-- **New Conversation (`⌘K`)** — Automatically archives the active conversation to History and starts a fresh chat.
+- **New Conversation (`⌘K`)** — Automatically archives the active conversation to History and starts a fresh chat inside the selected folder tab.
+- **New Conversation Folder… (`⇧⌘N`)** — Creates a new folder tab with a custom name and icon.
 - **Import Conversation… (`⌘I`)** — Opens a native file panel to import previously exported `.json` sessions or Markdown (`.md`) transcripts (`## User` / `## Assistant` / `## Tool`).
 - **Export Conversation… (`⌘E`)** — Saves the current conversation to disk as Markdown (`.md`, including collapsible `<details>` thinking blocks) or structured `.json`.
 - **Open GGUF Model… (`⌘O`)** — Load any `.gguf` file from anywhere on your Mac.
@@ -80,6 +93,8 @@ Open **Settings (`⌘,`) → Voice & Audio** to talk with Local AI using 100% na
 
 | Shortcut | Action |
 | :--- | :--- |
+| `⌘ \` | Show / Hide Conversations & Folders Sidebar |
+| `⇧ ⌘ N` | Create New Conversation Folder |
 | `⌘K` | New Conversation (auto-saves current session) |
 | `⌘I` | Import Conversation (`.md` / `.json`) |
 | `⌘E` | Export Conversation (`.md` / `.json`) |
