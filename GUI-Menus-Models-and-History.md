@@ -101,7 +101,8 @@ In addition to local Apple Silicon Metal `.gguf` models, `LocalAI.app` supports 
 
 Open **LocalAI → Settings…** (`⌘,`) or **File → Settings & Models…** to manage your local GGUF models directly inside the app:
 
-- **One-Click Downloads** — Download curated Apple Silicon-friendly models from Hugging Face straight into `~/Downloads/source/llm_modles/` with live progress bars, speed/MB readouts, **Cancel**, **Use** (instant load), and **Delete**.
+- **Storage & Save Locations:** Choose custom folders directly in **File → Settings & Models (`⌘,`)** for **LLM Models**, **Image Models**, **Generated Media**, **Markdown Memory**, **Chat & Tool History**, and **Working Folder**, with instant **Choose…**, **Reveal in Finder**, and **Reset to Default** buttons.
+- **One-Click Downloads** — Download curated Apple Silicon-friendly models from Hugging Face straight into your configured LLM Models folder (default `~/Downloads/source/llm_modles/`) with live progress bars, speed/MB readouts, **Cancel**, **Use** (instant load), and **Delete**.
 - **Custom GGUF URL** — Paste any direct `.gguf` download link to download and use it locally.
 - **Automatic Chat Template Detection** — `local_ai` automatically inspects the loaded GGUF filename/metadata and formats prompts using the right template family:
   - **Qwen / ChatML** (`Qwen3.5-4B-Q4_K_M.gguf`)
