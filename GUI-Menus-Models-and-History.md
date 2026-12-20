@@ -45,6 +45,12 @@ Both the **left Conversations sidebar (`⌘\`)** and the **right Model Controls 
 - **Open GGUF Model… (`⌘O`)** — Load any `.gguf` file from anywhere on your Mac.
 - **Settings & Models… (`⌘,`)** — Opens the Settings & Model Downloader sheet.
 
+### View Menu
+- **Hide / Show Conversations Sidebar (`⌘\`)** — Collapses or expands the left Conversations & Folders panel.
+- **Hide / Show Model Controls Panel (`⌥⌘\`)** — Collapses or expands the right Model Controls & Token Usage panel.
+- **Appearance (`System` / `Light` / `Dark`)** — Switches window, sidebar, sheet, and chat appearance natively.
+- **Toggle Light / Dark Mode (`⇧⌘D`)** — Quickly flips between Light and Dark mode.
+
 ### Tools Menu
 - **History… (`⌘Y`)** — Opens the **History Manager** with two tabs:
   - **Conversations** — Browse auto-saved chat sessions (`~/Documents/LocalAI/history/history.json`), **Resume** any past session, **Export**, **Import**, or **Delete** entries.
@@ -57,7 +63,7 @@ Both the **left Conversations sidebar (`⌘\`)** and the **right Model Controls 
 - **Stop Generating (`⌘.`)** — Immediately cancels active Metal token generation.
 
 ### Help Menu
-- **Local AI Help (`⌘?`)** — Opens the native in-app Help Guide covering Models, Markdown Memory, Tools/History/Import/Export, and Keyboard Shortcuts.
+- **Local AI Help (`⌘?`)** — Opens the native in-app Help Guide covering Local & Cloud Models, Right Model Controls & Token Usage, File Attachments, Light/Dark Appearance, Markdown Memory, Folders, Voice Input & Spoken Responses, Tools/History/Import/Export, and Keyboard Shortcuts.
 - **Open GitHub Wiki** — Opens this wiki in your default browser.
 - **Open LocalAI Memory Folder** — Opens `~/Documents/LocalAI/memory/` in Finder.
 

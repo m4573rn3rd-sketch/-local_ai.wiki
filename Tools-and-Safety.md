@@ -1,6 +1,6 @@
 # Tools & Safety
 
-`local_ai` supports native tool-calling (compatible with Qwen3.5 XML and JSON tool-call formats) in both **`LocalAI.app`** and **`local-ai` CLI**.
+`local_ai` supports native tool-calling across both **Local Metal models** (Qwen3.5 XML & JSON tool-call formats) and **Cloud APIs** (Google Gemini with `thoughtSignature` pass-through, OpenAI ChatGPT `tool_calls`, and Anthropic Claude `tool_use`/`tool_result`) in **`LocalAI.app`** and **`local-ai` CLI**.
 
 ![LocalAI.app Chat with Tool Execution](images/localai-chat.png)
 
@@ -27,4 +27,5 @@
 - **In `LocalAI.app`:** Any non-approved tool pops up a native approval sheet displaying the exact command or file preview with **Allow Once**, **Always Allow `<tool>`** (for the current session), and **Deny**. Sandboxed memory tools can be toggled via **Tools → Auto-Approve Memory Tools** or inside **Memory (`⌘M`)**. You can reset session approvals anytime via **Tools → Reset Session Tool Approvals**.
 - **Tool Execution History (`⌘Y`):** Every tool call (`Allowed`, `Auto-approved`, `Denied`, `Cancelled`) is logged persistently to `~/Documents/LocalAI/history/history.json` and can be inspected or cleared under **Tools → History… (`⌘Y`) → Tool Calls**.
 - **In `local-ai` CLI:** Prompts `Allow <tool>? [y/N/a(lways)/q(uit)]` before running each tool. Pass `--yes` to auto-approve in non-interactive scripts, or `--no-tools` / `/tools off` to disable tools completely.
+- **Anti-Loop & Placeholder Guards:** `LocalAI.app` automatically breaks out of repeated identical tool calls or runaway auto-approved memory tool loops in a single turn, and `save_memory` rejects placeholder entries so small local models cannot pollute `MEMORY.md`.
 - **Output Truncation:** Tool output is truncated at `8,000` characters (`LocalTools.maxOutputChars`) to prevent blowing up the LLM context window.
