@@ -68,7 +68,8 @@ Open **LocalAI → Settings…** (`⌘,`) or **File → Settings & Models…** t
   - **Google Gemma** (`gemma-3n-E2B-it-Q4_K_M.gguf`, `gemma-3n-E4B-it-Q4_K_M.gguf`)
   - **Microsoft Phi-4** (`Phi-4-mini-instruct-Q4_K_M.gguf`)
   - **Llama 3** (any Llama-3-Instruct GGUF)
-- **Apple Silicon 8 GB Memory Optimization** — Automatically sizes the Metal KV context window (`ctx=2048` for large >3.6 GiB models on 8 GB Macs, `ctx=4096` otherwise) and safely releases Metal GPU buffers before termination (`applicationWillTerminate`).
+- **Apple Silicon 8 GB Memory Optimization & Safe Model Switching** — Automatically sizes the Metal KV context window (`ctx=2048` for large >3.6 GiB models on 8 GB Macs, `ctx=4096` otherwise), immediately stops and unloads the running model before loading a new one (so two models never compete for unified memory), and safely releases Metal GPU buffers before termination (`applicationWillTerminate`).
+- **Light Mode, Dark Mode & System Appearance (`⇧⌘D`)** — Choose **System**, **Light**, or **Dark** in **Settings (`⌘,`)**, the **View** menu, or click the toolbar sun/moon toggle (`⇧⌘D`).
 
 ### Recommended Models (8 GB Apple Silicon)
 | Model | Quant | Size | Notes |
@@ -95,6 +96,7 @@ Open **Settings (`⌘,`) → Voice & Audio** to talk with Local AI using 100% na
 | :--- | :--- |
 | `⌘ \` | Show / Hide Conversations & Folders Sidebar |
 | `⇧ ⌘ N` | Create New Conversation Folder |
+| `⇧ ⌘ D` | Toggle Light / Dark Mode |
 | `⌘K` | New Conversation (auto-saves current session) |
 | `⌘I` | Import Conversation (`.md` / `.json`) |
 | `⌘E` | Export Conversation (`.md` / `.json`) |
