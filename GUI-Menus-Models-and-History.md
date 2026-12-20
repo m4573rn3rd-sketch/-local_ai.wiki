@@ -1,6 +1,10 @@
 # GUI Menus, Models & History (`LocalAI.app`)
 
-`LocalAI.app` is a native macOS SwiftUI desktop app with full menu bar integration, an in-app GGUF model downloader, conversation import/export, persistent chat & tool history, and a built-in Help guide.
+`LocalAI.app` is a native macOS SwiftUI desktop app with a collapsible 3-pane layout, full menu bar integration, an in-app GGUF model downloader, External Cloud APIs, conversation import/export, persistent chat & tool history, voice input/spoken responses, and a built-in Help guide.
+
+![LocalAI.app 3-Pane Workspace](images/localai-chat.png)
+
+![LocalAI Settings, Voice & External APIs](images/localai-settings.png)
 
 ---
 

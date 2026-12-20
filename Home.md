@@ -14,8 +14,14 @@
 
 ## Screenshots
 
-### Native macOS App (`LocalAI.app`)
-![LocalAI.app Chat Window](images/localai-chat.png)
+### Native macOS App (`LocalAI.app` — Dark Mode, 3-Pane Workspace)
+![LocalAI.app Dark Mode 3-Pane Workspace](images/localai-chat.png)
+
+### Native macOS App (`LocalAI.app` — Light Mode)
+![LocalAI.app Light Mode](images/localai-chat-light.png)
+
+### Settings — Appearance, Voice & Audio, External APIs & Model Downloader (`⌘,`)
+![LocalAI Settings, Voice & External APIs](images/localai-settings.png)
 
 ### Persistent Markdown (`.md`) Memory Manager (`⌘M`)
 ![LocalAI Markdown Memory Manager](images/localai-memory.png)
