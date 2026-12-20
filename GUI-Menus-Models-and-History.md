@@ -76,9 +76,9 @@ Both the **left Conversations sidebar (`⌘\`)** and the **right Model Controls 
 
 ## External MCP Servers (Model Context Protocol)
 
-Connect `LocalAI.app` to any external **Streamable-HTTP MCP (JSON-RPC 2.0)** server (for example a Raspberry Pi or LAN host serving an LLM):
+Connect `LocalAI.app` to any external **Streamable-HTTP MCP (JSON-RPC 2.0)** server serving an LLM and remote tools:
 
-- Open **Settings (`⌘,`) → External MCP Servers** to add a server's Name, MCP URL (e.g. `http://192.168.1.205:8090/mcp`), optional Bearer API key, and model name, then click **Test** (runs MCP `initialize`, `tools/list`, and `/v1/models` discovery).
+- Open **Settings (`⌘,`) → External MCP Servers** to add a server's Name, MCP URL (e.g. `http://host:8090/mcp`), optional Bearer API key, and model name, then click **Test** (runs MCP `initialize`, `tools/list`, and `/v1/models` discovery).
 - Select any configured MCP server from the top **Model** dropdown (**External MCP Servers**) to stream chat directly with the model it is serving, switch models served by that host, track MCP token usage, and invoke remote MCP tools from the right **Model Controls** panel (`⌥⌘\`).
 - Server configurations are stored privately (`0600`) in `~/Library/Application Support/LocalAI/mcp_servers.json`.
 
