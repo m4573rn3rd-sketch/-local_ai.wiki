@@ -1,0 +1,68 @@
+# GUI Menus, Models & History (`LocalAI.app`)
+
+`LocalAI.app` is a native macOS SwiftUI desktop app with full menu bar integration, an in-app GGUF model downloader, conversation import/export, persistent chat & tool history, and a built-in Help guide.
+
+---
+
+## Menu Bar Reference
+
+### File Menu
+- **New Conversation (`⌘K`)** — Automatically archives the active conversation to History and starts a fresh chat.
+- **Import Conversation… (`⌘I`)** — Opens a native file panel to import previously exported `.json` sessions or Markdown (`.md`) transcripts (`## User` / `## Assistant` / `## Tool`).
+- **Export Conversation… (`⌘E`)** — Saves the current conversation to disk as Markdown (`.md`, including collapsible `<details>` thinking blocks) or structured `.json`.
+- **Open GGUF Model… (`⌘O`)** — Load any `.gguf` file from anywhere on your Mac.
+- **Settings & Models… (`⌘,`)** — Opens the Settings & Model Downloader sheet.
+
+### Tools Menu
+- **History… (`⌘Y`)** — Opens the **History Manager** with two tabs:
+  - **Conversations** — Browse auto-saved chat sessions (`~/Documents/LocalAI/history/history.json`), **Resume** any past session, **Export**, **Import**, or **Delete** entries.
+  - **Tool Calls** — Chronological audit log of every local tool execution (`Allowed`, `Auto-approved`, `Denied`, `Cancelled`) with preview, timestamp, and **Clear Tool Log**.
+- **Memory Files (`.md`)… (`⌘M`)** — Opens the persistent Markdown memory editor (`~/Documents/LocalAI/memory/`).
+- **Open Memory Folder in Finder** — Reveals your `.md` memory directory.
+- **Enable Local Tool-Calling / Enable Thinking / Auto-Approve Memory Tools** — Live checkboxes synced with the active session.
+- **Reset Session Tool Approvals** — Clears all "Always Allow" approvals granted during the current session.
+- **Stop Generating (`⌘.`)** — Immediately cancels active Metal token generation.
+
+### Help Menu
+- **Local AI Help (`⌘?`)** — Opens the native in-app Help Guide covering Models, Markdown Memory, Tools/History/Import/Export, and Keyboard Shortcuts.
+- **Open GitHub Wiki** — Opens this wiki in your default browser.
+- **Open LocalAI Memory Folder** — Opens `~/Documents/LocalAI/memory/` in Finder.
+
+---
+
+## Settings & Built-In Model Downloader (`⌘,`)
+
+Open **LocalAI → Settings…** (`⌘,`) or **File → Settings & Models…** to manage your local GGUF models directly inside the app:
+
+- **One-Click Downloads** — Download curated Apple Silicon-friendly models from Hugging Face straight into `~/Downloads/source/llm_modles/` with live progress bars, speed/MB readouts, **Cancel**, **Use** (instant load), and **Delete**.
+- **Custom GGUF URL** — Paste any direct `.gguf` download link to download and use it locally.
+- **Automatic Chat Template Detection** — `local_ai` automatically inspects the loaded GGUF filename/metadata and formats prompts using the right template family:
+  - **Qwen / ChatML** (`Qwen3.5-4B-Q4_K_M.gguf`)
+  - **Google Gemma** (`gemma-3n-E2B-it-Q4_K_M.gguf`, `gemma-3n-E4B-it-Q4_K_M.gguf`)
+  - **Microsoft Phi-4** (`Phi-4-mini-instruct-Q4_K_M.gguf`)
+  - **Llama 3** (any Llama-3-Instruct GGUF)
+- **Apple Silicon 8 GB Memory Optimization** — Automatically sizes the Metal KV context window (`ctx=2048` for large >3.6 GiB models on 8 GB Macs, `ctx=4096` otherwise) and safely releases Metal GPU buffers before termination (`applicationWillTerminate`).
+
+### Recommended Models (8 GB Apple Silicon)
+| Model | Quant | Size | Notes |
+| :--- | :---: | :---: | :--- |
+| **Qwen3.5-4B** | `Q4_K_M` | ~2.6 GB | Default; supports `<think>` reasoning & XML tool-calling |
+| **Microsoft Phi-4-mini-instruct** | `Q4_K_M` | ~2.3 GB | Fast coding, math, and logic |
+| **Google Gemma 3n E2B-it** | `Q4_K_M` | ~2.8 GB | Very fast everyday chat |
+| **Google Gemma 3n E4B-it** | `Q4_K_M` | ~4.2 GB | Higher quality; auto-tuned `ctx=2048` on 8 GB Macs |
+
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| `⌘K` | New Conversation (auto-saves current session) |
+| `⌘I` | Import Conversation (`.md` / `.json`) |
+| `⌘E` | Export Conversation (`.md` / `.json`) |
+| `⌘O` | Open GGUF Model |
+| `⌘,` | Settings & Model Downloader |
+| `⌘Y` | Tools & Conversation History |
+| `⌘M` | Persistent Markdown Memory Manager |
+| `⌘.` | Stop Generating |
+| `⌘?` | Local AI Help Guide |

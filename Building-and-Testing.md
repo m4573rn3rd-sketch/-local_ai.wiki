@@ -16,14 +16,14 @@ Choose a scheme:
 - **`LocalAIGUI` + `⌘R`** — Build & launch **`LocalAI.app`** (SwiftUI GUI).
 - **`local_ai` + `⌘R`** — Build **`local-ai`** CLI and launch it in a clean macOS Terminal window via `scripts/run-in-terminal.sh`.
 - **`local_ai (LLDB)` + `⌘R`** — Debug the CLI directly inside Xcode with breakpoints.
-- **`⌘U` (any scheme)** — Run all **40 XCTest** unit & regression tests (~0.2s, no GPU model required).
+- **`⌘U` (any scheme)** — Run all **43 XCTest** unit & regression tests (~0.2s, no GPU model required).
 
 ## Building & Installing from Terminal
 
 ```sh
 cd ~/Code/local_ai
 
-# 1. Run all 40 unit tests
+# 1. Run all 43 unit tests
 xcodebuild test -project local_ai.xcodeproj -scheme local_ai -destination 'platform=macOS,arch=arm64'
 
 # 2. Build & install LocalAI.app
@@ -58,11 +58,11 @@ cd ~/Code/local_ai
 
 Outputs `LocalAI-<version>-macos-arm64.dmg`, `local-ai-<version>-macos-arm64.tar.gz`, and `SHA256SUMS.txt` into `dist/`.
 
-## Test Suite Overview (40 Tests)
+## Test Suite Overview (43 Tests)
 
 - **`CLIOptionsTests` (9 tests)** — Argument parsing, `--` passthrough, temperature/URL/context validation, version metadata.
 - **`ToolsTests` (9 tests)** — `write_file`, `read_file` line ranges, `list_dir` sorting, `run_command` stdout/stderr/exit codes, previews, confirmation prompts.
-- **`MemoryStoreTests` (5 tests)** — `MEMORY.md` & topic `.md` creation, path-traversal blocking (`../`), `forget_memory`, context truncation guard, full tool workflow.
-- **`QwenChatFormatterTests` (5 tests)** — ChatML prompt rendering, thinking mode, streaming `<think>` splitter, XML & JSON `<tool_call>` parsing.
+- **`MemoryStoreTests` (6 tests)** — `MEMORY.md` & topic `.md` creation, path-traversal blocking (`../`), `forget_memory`, context truncation guard, full tool workflow, plus `ChatHistoryStore` session/tool-log persistence and `.md`/`.json` import/export round-trips.
+- **`QwenChatFormatterTests` (7 tests)** — Multi-model chat template auto-detection & rendering (`Qwen/ChatML`, `Google Gemma`, `Microsoft Phi-4`, `Llama 3`), thinking mode, streaming `<think>` splitter, XML & JSON `<tool_call>` parsing.
 - **`ChatClientTests` (4 tests)** — SSE streaming, chunked tool-call reassembly, HTTP & SSE error surfacing.
 - **`AgentAndServerTests` (8 tests)** — `ModelStore`, `ConversationStore`, stats formatting, multi-round `TurnRunner` tool loops.

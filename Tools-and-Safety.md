@@ -22,8 +22,9 @@
 | `list_memories` | *(none)* | Lists all `.md` memory files in `~/Documents/LocalAI/memory/`. |
 | `forget_memory` | `query`, `topic?` | Removes lines matching `query` from `MEMORY.md` or `<topic>.md`. |
 
-## Confirmation & Approval Controls
+## Confirmation, History & Approval Controls
 
-- **In `LocalAI.app`:** Any non-approved tool pops up a native approval sheet displaying the exact command or file preview with **Allow Once**, **Always Allow `<tool>`** (for the current session), and **Deny**. Sandboxed memory tools can be toggled via **Auto-approve AI memory saves** inside **Memory (`⌘M`)**.
+- **In `LocalAI.app`:** Any non-approved tool pops up a native approval sheet displaying the exact command or file preview with **Allow Once**, **Always Allow `<tool>`** (for the current session), and **Deny**. Sandboxed memory tools can be toggled via **Tools → Auto-Approve Memory Tools** or inside **Memory (`⌘M`)**. You can reset session approvals anytime via **Tools → Reset Session Tool Approvals**.
+- **Tool Execution History (`⌘Y`):** Every tool call (`Allowed`, `Auto-approved`, `Denied`, `Cancelled`) is logged persistently to `~/Documents/LocalAI/history/history.json` and can be inspected or cleared under **Tools → History… (`⌘Y`) → Tool Calls**.
 - **In `local-ai` CLI:** Prompts `Allow <tool>? [y/N/a(lways)/q(uit)]` before running each tool. Pass `--yes` to auto-approve in non-interactive scripts, or `--no-tools` / `/tools off` to disable tools completely.
 - **Output Truncation:** Tool output is truncated at `8,000` characters (`LocalTools.maxOutputChars`) to prevent blowing up the LLM context window.

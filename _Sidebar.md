@@ -1,6 +1,7 @@
 ### local_ai Wiki
 
 - [[Home]]
+- [[GUI Menus, Models & History|GUI-Menus-Models-and-History]]
 - [[Markdown Memory System|Markdown-Memory-System]]
 - [[Tools and Safety|Tools-and-Safety]]
 - [[CLI Reference|CLI-Reference]]
