@@ -130,12 +130,42 @@ Open **Settings (`⌘,`) → Voice & Audio** to talk with Local AI using 100% na
 
 ---
 
+## AI Image Generation, Toolbar Media Mode & Media Manager (`⇧⌘I`)
+
+`LocalAI.app` supports AI image generation across three backends — all saved automatically into `~/Documents/LocalAI/media/`:
+
+1. **Google Nano Banana 3 / 2 / Pro (Cloud)** — Uses your Gemini API key (`gemini-nano-banana-3`, `gemini-3.1-flash-image`, `gemini-3-pro-image`) with selectable aspect ratios (`1:1`, `16:9`, `9:16`, `4:3`, `3:2`).
+2. **Local Metal Diffusion (Offline)** — Runs `stable-diffusion.cpp` (`sd-cli`) natively on Apple Silicon Metal with downloadable `.gguf`/`.safetensors` models (such as `stable-diffusion-v1-5-Q4_0.gguf` and `SD-Turbo`).
+3. **External MCP Server (Remote)** — Generates images remotely on any MCP server that hosts `sd-cli` via OpenAI-compatible `/v1/images/generations` or MCP JSON-RPC `tools/call` (`generate_image`), returning base64 PNGs straight into your local Media Library.
+
+### Toolbar Media Mode Toggle
+- Click the **Media** icon right next to the top **Model** dropdown to switch into **Media Generation Mode**:
+  - The **Model dropdown** immediately switches from Chat LLMs to **Image Generation Models** (Nano Banana 3/2/Pro, installed Local Metal models, and External MCP Servers).
+  - The right-hand **Model Controls** panel switches to **Media Controls** (Aspect Ratio, Sampling Steps, MCP Resolution, Negative Prompt, and quick Media Manager access).
+  - Sending a prompt from the chat bar generates the image directly into the conversation with an inline preview (double-click to open).
+
+### Dedicated Media Manager (`Tools → Media → Manager…` / `⇧⌘I`)
+- Browse, search, filter, copy, attach to chat, reveal in Finder, reuse prompts, or **double-click** any thumbnail to open it full-screen in the lightbox or macOS Preview.
+- Both main chat and sub-conversation agents can invoke the `generate_image` tool (`backend: "auto"`, `"nano_banana_3"`, `"local"`, or `"mcp"`).
+
+---
+
+## Sub-Conversations, Cross-Model Handoff & Workspace Memory
+
+- **Double-Click Sub-Conversations:** Double-click any assistant response bubble to open a persistent threaded **Sub-Conversation** seeded with the full surrounding chat context. Sub-conversations include their own model switcher and full agent tool execution (`run_command`, file tools, memory tools, `generate_image`).
+- **Cross-Model Context Handoff:** Switching between Local Metal, Gemini, ChatGPT, Claude, or External MCP models mid-conversation preserves all prior turns, file attachment content, and tool execution outputs automatically.
+- **Workspace State Persistence:** `WorkspaceStateStore` (`~/Documents/LocalAI/history/workspace_state.json`) automatically remembers your last active conversation, open sub-chat, selected model/backend, working directory (used as default `cwd` for tools), sidebar folder tab, panel visibility, and unsent input draft across app restarts.
+- **Built-in 100% Swift MCP Server:** Enable it under **Settings (`⌘,`) → Built-in MCP Server** (or run `local-ai --serve-mcp` on macOS or Linux/ARM64) to expose `/mcp`, `/v1/models`, `/v1/chat/completions`, `/v1/images/generations`, and `/health`.
+
+---
+
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
 | :--- | :--- |
 | `⌘ \` | Show / Hide Conversations & Folders Sidebar |
-| `⌥ ⌘ \` | Show / Hide Right Model Controls Panel |
+| `⌥ ⌘ \` | Show / Hide Right Model / Media Controls Panel |
+| `⇧ ⌘ I` | Open Media Manager Window (`Tools → Media → Manager`) |
 | `⇧ ⌘ T` | Open Swift `.gguf` Trainer Window (`Tools → LLM → Train`) |
 | `⌘ U` | Attach Files (Text, Code, PDF, Images) |
 | `⇧ ⌘ N` | Create New Conversation Folder |

@@ -24,6 +24,13 @@ local-ai [options] [prompt...]
 | `-y, --yes` | Auto-approve tool calls without prompting |
 | `-s, --system <text>` | Override the base system prompt |
 | `--url <http://...>` | Optional: connect to an external OpenAI-compatible `llama-server` instead of in-process Metal |
+| `--serve-mcp` | Run the built-in 100% Swift Streamable-HTTP MCP + OpenAI-compatible server (`/mcp`, `/v1/chat/completions`, `/v1/images/generations`, `/v1/models`, `/health`) |
+| `--mcp-host <ip>` | Bind host for `--serve-mcp` (default: `0.0.0.0`) |
+| `--mcp-port <port>` | Bind port for `--serve-mcp` (default: `8090`) |
+| `--mcp-api-key <key>` | Optional Bearer token required for MCP server endpoints |
+| `--mcp-upstream <url>` | Optional upstream OpenAI/Ollama server URL to proxy |
+| `--image-model <path>` | Optional diffusion model (`.gguf`/`.safetensors`) for MCP `/v1/images/generations` & `generate_image` |
+| `--image-models-dir <dir>` | Optional directory containing image diffusion models for `--serve-mcp` |
 | `--stats` | Show token/second timing stats after replies |
 | `-v, --verbose` | Show verbose `llama.cpp` loading logs |
 | `--version` | Show app version & developer metadata |
