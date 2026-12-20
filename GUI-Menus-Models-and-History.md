@@ -20,6 +20,7 @@
 - **Memory Files (`.md`)… (`⌘M`)** — Opens the persistent Markdown memory editor (`~/Documents/LocalAI/memory/`).
 - **Open Memory Folder in Finder** — Reveals your `.md` memory directory.
 - **Enable Local Tool-Calling / Enable Thinking / Auto-Approve Memory Tools** — Live checkboxes synced with the active session.
+- **Spoken Responses (Text-to-Speech) / Voice Input (Microphone)** — Quick menu toggles, plus **Toggle Microphone Listening (`⌘L`)** and **Stop Speaking**.
 - **Reset Session Tool Approvals** — Clears all "Always Allow" approvals granted during the current session.
 - **Stop Generating (`⌘.`)** — Immediately cancels active Metal token generation.
 
@@ -53,6 +54,15 @@ Open **LocalAI → Settings…** (`⌘,`) or **File → Settings & Models…** t
 
 ---
 
+## Voice & Audio (Spoken Responses & Microphone)
+
+Open **Settings (`⌘,`) → Voice & Audio** to talk with Local AI using 100% native macOS Swift frameworks (`AVSpeechSynthesizer` + `SFSpeechRecognizer` + `AVAudioEngine`):
+
+- **Spoken Responses (Text-to-Speech):** Toggle on/off, select any installed macOS voice (including Enhanced/Premium voices), adjust speech speed, and click **Test Voice**. Replies stream sentence-by-sentence while stripping `<think>` blocks and code fences, and each reply bubble includes a replay speaker button.
+- **Voice Input (Microphone):** Toggle on/off to show the live microphone button in the chat bar (or press `⌘L`). Includes **Prefer On-Device Speech Recognition** (private/offline on Apple Silicon), a live audio level meter, and optional **Auto-Send After Speaking Pause** for hands-free voice chat.
+
+---
+
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
@@ -61,8 +71,9 @@ Open **LocalAI → Settings…** (`⌘,`) or **File → Settings & Models…** t
 | `⌘I` | Import Conversation (`.md` / `.json`) |
 | `⌘E` | Export Conversation (`.md` / `.json`) |
 | `⌘O` | Open GGUF Model |
-| `⌘,` | Settings & Model Downloader |
+| `⌘,` | Settings, Voice & Model Downloader |
+| `⌘L` | Start / Stop Microphone Voice Input |
 | `⌘Y` | Tools & Conversation History |
 | `⌘M` | Persistent Markdown Memory Manager |
-| `⌘.` | Stop Generating |
+| `⌘.` | Stop Generating / Stop Speaking |
 | `⌘?` | Local AI Help Guide |

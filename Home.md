@@ -5,10 +5,10 @@
 ## Highlights
 
 - **100% Local on Apple Silicon Metal** — Runs `.gguf` models (`Qwen3.5-4B`, `Google Gemma 3n E2B/E4B`, `Microsoft Phi-4-mini`, `Llama 3`) in-process with automatic chat-template detection, Flash Attention, `q8_0` KV cache quantization, and clean Metal shutdown.
-- **Native macOS SwiftUI App (`LocalAI.app`)** — Full **File** (Import/Export `.md` & `.json`, Settings), **Tools** (History manager, Memory, toggles), and **Help (`⌘?`)** menus, plus a built-in **Model Downloader (`⌘,`)**.
+- **Native macOS SwiftUI App (`LocalAI.app`)** — Full **File** (Import/Export `.md` & `.json`, Settings), **Tools** (History manager, Memory, voice & feature toggles), and **Help (`⌘?`)** menus, built-in **Model Downloader (`⌘,`)**, and native **Voice Input & Spoken Responses (`⌘L`)**.
 - **Persistent Markdown (`.md`) Memory** — Saves dated human-readable notes in `~/Documents/LocalAI/memory/` (`MEMORY.md` + custom topic `.md` files) and automatically recalls them across chats.
 - **Confirmation-Gated Local Tools & History (`⌘Y`)** — Run shell commands, read/write files, list directories, and manage `.md` memory files safely with a full session & tool-execution history log.
-- **43 XCTest Unit & Regression Tests** — Fast (~0.2s) automated verification across the engine, multi-model formatter, memory store, chat history & import/export, tools, and CLI.
+- **44 XCTest Unit & Regression Tests** — Fast (~0.2s) automated verification across the engine, multi-model formatter, memory store, chat history & import/export, voice speech sanitizer, tools, and CLI.
 
 ---
 
@@ -31,7 +31,7 @@
 - **[[Markdown Memory System|Markdown-Memory-System]]** — How `MEMORY.md`, topic `.md` files, AI memory tools, and the `⌘M` Memory Manager work.
 - **[[Tools and Safety|Tools-and-Safety]]** — Local tool schemas, approval prompts, tool call history, and sandboxing rules.
 - **[[CLI Reference|CLI-Reference]]** — Flags, piping, single-shot mode, and interactive slash commands.
-- **[[Building and Testing|Building-and-Testing]]** — Xcode schemes, CLI/GUI installation, `llama.xcframework`, and running all 43 XCTests.
+- **[[Building and Testing|Building-and-Testing]]** — Xcode schemes, CLI/GUI installation, `llama.xcframework`, and running all 44 XCTests.
 
 ---
 
