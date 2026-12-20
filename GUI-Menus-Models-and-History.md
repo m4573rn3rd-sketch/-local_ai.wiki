@@ -150,8 +150,9 @@ Open **Settings (`⌘,`) → Voice & Audio** to talk with Local AI using 100% na
 
 ---
 
-## Sub-Conversations, Cross-Model Handoff & Workspace Memory
+## Sub-Conversations, Multi-Window, Cross-Model Handoff & Workspace Memory
 
+- **Independent Multi-Window (`File → New Window` / `⌘N`):** Open multiple independent Local AI windows simultaneously — chat with Cloud APIs or another model in one window while a Local Metal or remote MCP Server image generation runs uninterrupted in another. Windows sharing the same local `.gguf` safely reuse a single Metal engine (`SharedLocalMetalPool`) with zero duplicate RAM.
 - **Double-Click Sub-Conversations:** Double-click any assistant response bubble to open a persistent threaded **Sub-Conversation** seeded with the full surrounding chat context. Sub-conversations include their own model switcher and full agent tool execution (`run_command`, file tools, memory tools, `generate_image`).
 - **Cross-Model Context Handoff:** Switching between Local Metal, Gemini, ChatGPT, Claude, or External MCP models mid-conversation preserves all prior turns, file attachment content, and tool execution outputs automatically.
 - **Workspace State Persistence:** `WorkspaceStateStore` (`~/Documents/LocalAI/history/workspace_state.json`) automatically remembers your last active conversation, open sub-chat, selected model/backend, working directory (used as default `cwd` for tools), sidebar folder tab, panel visibility, and unsent input draft across app restarts.
@@ -163,6 +164,7 @@ Open **Settings (`⌘,`) → Voice & Audio** to talk with Local AI using 100% na
 
 | Shortcut | Action |
 | :--- | :--- |
+| `⌘ N` | Open New Independent Local AI Window (`File → New Window`) |
 | `⌘ \` | Show / Hide Conversations & Folders Sidebar |
 | `⌥ ⌘ \` | Show / Hide Right Model / Media Controls Panel |
 | `⇧ ⌘ I` | Open Media Manager Window (`Tools → Media → Manager`) |
