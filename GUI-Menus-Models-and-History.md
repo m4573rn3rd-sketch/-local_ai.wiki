@@ -16,11 +16,29 @@
 
 ---
 
+## Right Model Controls Panel (`⌥⌘\`) & File Attachments (`⌘U`)
+
+Both the **left Conversations sidebar (`⌘\`)** and the **right Model Controls inspector (`⌥⌘\`)** can be resized or collapsed independently from the toolbar (`sidebar.left` / `sidebar.right`) or **View** menu.
+
+### Model-Adaptive Right Controls Panel
+- **Cloud Model Picker:** When **Google Gemini**, **OpenAI ChatGPT**, or **Anthropic Claude** is active, pick any model preset directly from the right panel (or from the top toolbar's Cloud submenus) or enter a custom model ID on the fly.
+- **Live Capabilities Badges:** Automatically shows what the active model supports (`Metal GPU` vs `Cloud Streaming`, `Text & PDF Files`, `Image Vision`, `Reasoning`, `Local Tools`).
+- **Sampling & Context Controls:** Adjust **Temperature**, **Top-P**, **Top-K** (Local Metal sampler), **Max Output Tokens**, **Context Window (`Auto` / `2048` / `4096` / `8192`)**, and **Thinking / Reasoning** (where supported by the selected model — e.g. Qwen3.5 or Gemini 2.5 Flash; automatically hides unsupported params on OpenAI `o4-mini`).
+- **Custom System Prompt:** Edit or reset the live system prompt per conversation right in the inspector.
+
+### File Attachments (All Local & Cloud Models)
+- Click the **paperclip** button in the chat bar, press **`⌘U`**, or **drag and drop files directly onto the chat window**.
+- **Text, Code & PDFs:** Plain text, Markdown, source code, JSON, CSV, logs, and `.pdf` documents (text extracted natively via `PDFKit`) work on **all Local Metal and Cloud models**.
+- **Images (`.png`, `.jpg`, `.webp`, `.heic`, `.gif`):** Automatically sent natively as multimodal vision inputs to **Google Gemini** (`inlineData`), **OpenAI ChatGPT** (`image_url`), and **Anthropic Claude** (`base64` image blocks), with graceful metadata fallback on local text-only GGUFs.
+
+---
+
 ## Menu Bar Reference
 
 ### File Menu
 - **New Conversation (`⌘K`)** — Automatically archives the active conversation to History and starts a fresh chat inside the selected folder tab.
 - **New Conversation Folder… (`⇧⌘N`)** — Creates a new folder tab with a custom name and icon.
+- **Attach Files… (`⌘U`)** — Attaches one or more text, code, PDF, or image files to your next message.
 - **Import Conversation… (`⌘I`)** — Opens a native file panel to import previously exported `.json` sessions or Markdown (`.md`) transcripts (`## User` / `## Assistant` / `## Tool`).
 - **Export Conversation… (`⌘E`)** — Saves the current conversation to disk as Markdown (`.md`, including collapsible `<details>` thinking blocks) or structured `.json`.
 - **Open GGUF Model… (`⌘O`)** — Load any `.gguf` file from anywhere on your Mac.
@@ -95,6 +113,8 @@ Open **Settings (`⌘,`) → Voice & Audio** to talk with Local AI using 100% na
 | Shortcut | Action |
 | :--- | :--- |
 | `⌘ \` | Show / Hide Conversations & Folders Sidebar |
+| `⌥ ⌘ \` | Show / Hide Right Model Controls Panel |
+| `⌘ U` | Attach Files (Text, Code, PDF, Images) |
 | `⇧ ⌘ N` | Create New Conversation Folder |
 | `⇧ ⌘ D` | Toggle Light / Dark Mode |
 | `⌘K` | New Conversation (auto-saves current session) |
