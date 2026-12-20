@@ -16,14 +16,14 @@ Choose a scheme:
 - **`LocalAIGUI` + `⌘R`** — Build & launch **`LocalAI.app`** (SwiftUI GUI).
 - **`local_ai` + `⌘R`** — Build **`local-ai`** CLI and launch it in a clean macOS Terminal window via `scripts/run-in-terminal.sh`.
 - **`local_ai (LLDB)` + `⌘R`** — Debug the CLI directly inside Xcode with breakpoints.
-- **`⌘U` (any scheme)** — Run all **47 XCTest** unit & regression tests (~0.2s, no GPU model required).
+- **`⌘U` (any scheme)** — Run all **48 XCTest** unit & regression tests (~0.2s, no GPU model required).
 
 ## Building & Installing from Terminal
 
 ```sh
 cd ~/Code/local_ai
 
-# 1. Run all 47 unit tests
+# 1. Run all 48 unit tests
 xcodebuild test -project local_ai.xcodeproj -scheme local_ai -destination 'platform=macOS,arch=arm64'
 
 # 2. Build & install LocalAI.app
@@ -58,11 +58,11 @@ cd ~/Code/local_ai
 
 Outputs `LocalAI-<version>-macos-arm64.dmg`, `local-ai-<version>-macos-arm64.tar.gz`, and `SHA256SUMS.txt` into `dist/`.
 
-## Test Suite Overview (47 Tests)
+## Test Suite Overview (48 Tests)
 
 - **`CLIOptionsTests` (9 tests)** — Argument parsing, `--` passthrough, temperature/URL/context validation, version metadata.
 - **`ToolsTests` (9 tests)** — `write_file`, `read_file` line ranges, `list_dir` sorting, `run_command` stdout/stderr/exit codes, previews, confirmation prompts.
-- **`MemoryStoreTests` (10 tests)** — `MEMORY.md` & topic `.md` creation, path-traversal blocking (`../`), `forget_memory`, context truncation guard, full tool workflow, `ChatHistoryStore` session/tool-log persistence & `.md`/`.json` import/export, conversation folders/sorting/pinning & legacy decoding, `VoiceController` speech sanitizer & streaming sentence buffer, `ExternalAPISettingsStore` (`0600` key storage) & Gemini/OpenAI/Claude payload builders, plus `ChatAttachment` & multimodal payload encoding.
+- **`MemoryStoreTests` (11 tests)** — `MEMORY.md` & topic `.md` creation, path-traversal blocking (`../`), `forget_memory`, context truncation guard, full tool workflow, `ChatHistoryStore` session/tool-log persistence & `.md`/`.json` import/export, conversation folders/sorting/pinning & legacy decoding, `VoiceController` speech sanitizer & streaming sentence buffer, `ExternalAPISettingsStore` (`0600` key storage) & Gemini/OpenAI/Claude payload builders, `ChatAttachment` & multimodal payload encoding, plus `TokenUsageLedger` Local vs. Cloud token tracking.
 - **`QwenChatFormatterTests` (7 tests)** — Multi-model chat template auto-detection & rendering (`Qwen/ChatML`, `Google Gemma`, `Microsoft Phi-4`, `Llama 3`), thinking mode, streaming `<think>` splitter, XML & JSON `<tool_call>` parsing.
 - **`ChatClientTests` (4 tests)** — SSE streaming, chunked tool-call reassembly, HTTP & SSE error surfacing.
 - **`AgentAndServerTests` (8 tests)** — `ModelStore`, `ConversationStore`, stats formatting, multi-round `TurnRunner` tool loops.

@@ -23,6 +23,7 @@ Both the **left Conversations sidebar (`⌘\`)** and the **right Model Controls 
 ### Model-Adaptive Right Controls Panel
 - **Cloud Model Picker:** When **Google Gemini**, **OpenAI ChatGPT**, or **Anthropic Claude** is active, pick any model preset directly from the right panel (or from the top toolbar's Cloud submenus) or enter a custom model ID on the fly.
 - **Live Capabilities Badges:** Automatically shows what the active model supports (`Metal GPU` vs `Cloud Streaming`, `Text & PDF Files`, `Image Vision`, `Reasoning`, `Local Tools`).
+- **Local vs. Cloud Token Usage Tracker:** Tracks exact prompt/input and completion/output token counts separately for **Local AI (Metal)** and **Cloud APIs** (with per-provider breakdown for **Gemini**, **ChatGPT**, and **Claude**), switchable between **All-Time** (persisted across launches) and **This Session**, plus a live readout in the status bar and a 1-click Reset button.
 - **Sampling & Context Controls:** Adjust **Temperature**, **Top-P**, **Top-K** (Local Metal sampler), **Max Output Tokens**, **Context Window (`Auto` / `2048` / `4096` / `8192`)**, and **Thinking / Reasoning** (where supported by the selected model — e.g. Qwen3.5 or Gemini 2.5 Flash; automatically hides unsupported params on OpenAI `o4-mini`).
 - **Custom System Prompt:** Edit or reset the live system prompt per conversation right in the inspector.
 
