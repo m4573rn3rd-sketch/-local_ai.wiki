@@ -31,6 +31,19 @@
 
 ---
 
+## External APIs (Google Gemini, OpenAI ChatGPT & Anthropic Claude)
+
+In addition to local Apple Silicon Metal `.gguf` models, `LocalAI.app` supports optional cloud APIs directly from the top **Model** dropdown:
+
+- Open **Settings (`⌘,`) → External APIs** to add your API key and choose a model ID (or quick preset) for:
+  - **Google Gemini** (`gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.0-flash`)
+  - **OpenAI ChatGPT** (`gpt-4o-mini`, `gpt-4o`, `o4-mini`)
+  - **Anthropic Claude** (`claude-sonnet-4-20250514`, `claude-3-7-sonnet-latest`, `claude-3-5-haiku-latest`)
+- **Private Storage:** API keys are stored only on your Mac with owner-only (`0600`) permissions at `~/Library/Application Support/LocalAI/api_keys.json` — never inside the git repository.
+- **Full Feature Compatibility:** Switching to Gemini, ChatGPT, or Claude from the top **Model** dropdown automatically frees local Metal GPU RAM while keeping **live streaming**, **Markdown Memory (`MEMORY.md`)**, **History (`⌘Y`)**, **Import/Export**, **Voice Input & Spoken Responses**, and **confirmation-gated local tool-calling** working seamlessly.
+
+---
+
 ## Settings & Built-In Model Downloader (`⌘,`)
 
 Open **LocalAI → Settings…** (`⌘,`) or **File → Settings & Models…** to manage your local GGUF models directly inside the app:
