@@ -4,11 +4,11 @@
 
 ## Highlights
 
-- **Local Metal + Optional Cloud APIs** — Runs `.gguf` models (`Qwen3.5-4B`, `Google Gemma 3n E2B/E4B`, `Microsoft Phi-4-mini`, `Llama 3`) in-process on Apple Silicon Metal, OR switch straight to **Google Gemini**, **OpenAI ChatGPT**, or **Anthropic Claude** from the top Model dropdown using your own API keys in Settings (`⌘,`).
-- **Native macOS SwiftUI App (`LocalAI.app`)** — Collapsible left **Conversations & Folders Sidebar (`⌘\`)**, collapsible right **Model Controls & Token Usage Inspector (`⌥⌘\`)** tracking **Local vs. Cloud tokens**, **File Attachments (`⌘U` + drag-and-drop for Text, Code, PDF, and Images)**, **Light / Dark / System appearance (`⇧⌘D`)**, safe single-model Metal switching, built-in **Model Downloader (`⌘,`)**, and native **Voice Input & Spoken Responses (`⌘L`)**.
+- **Local Metal + Cloud APIs + External MCP Servers** — Runs `.gguf` models (`Qwen3.5-4B`, `Google Gemma 3n E2B/E4B`, `Microsoft Phi-4-mini`, `Llama 3`) in-process on Apple Silicon Metal, switch to **Google Gemini**, **OpenAI ChatGPT**, or **Anthropic Claude**, OR connect to any **External MCP Server** (such as a Raspberry Pi host) to chat with the model it serves and run remote MCP tools.
+- **Native macOS SwiftUI App (`LocalAI.app`)** — Collapsible left **Conversations & Folders Sidebar (`⌘\`)**, collapsible right **Model Controls & Token Usage Inspector (`⌥⌘\`)** tracking **Local vs. Cloud/MCP tokens**, **100% Swift `.gguf` Trainer (`Tools → LLM → Train`, `⇧⌘T`)**, **File Attachments (`⌘U` + drag-and-drop)**, **Light / Dark / System appearance (`⇧⌘D`)**, safe single-model Metal switching, built-in **Model Downloader (`⌘,`)**, and native **Voice Input & Spoken Responses (`⌘L`)**.
 - **Persistent Markdown (`.md`) Memory** — Saves dated human-readable notes in `~/Documents/LocalAI/memory/` (`MEMORY.md` + custom topic `.md` files) and automatically recalls them across chats.
 - **Confirmation-Gated Local Tools & History (`⌘Y`)** — Run shell commands, read/write files, list directories, and manage `.md` memory files safely with a full session & tool-execution history log.
-- **48 XCTest Unit & Regression Tests** — Fast (~0.2s) automated verification across the engine, multi-model formatter, External API & multimodal image payloads, file attachments, Local vs. Cloud token usage ledger, conversation folders/sorting/pinning, memory store, chat history & import/export, voice speech sanitizer, tools, and CLI.
+- **50 XCTest Unit & Regression Tests** — Automated verification across the engine, multi-model formatter, External API & multimodal image payloads, External MCP client, 100% Swift `.gguf` training + Metal round-trip, file attachments, Local vs. Cloud token usage ledger, conversation folders/sorting/pinning, memory store, chat history & import/export, voice speech sanitizer, tools, and CLI.
 
 ---
 
@@ -37,7 +37,7 @@
 - **[[Markdown Memory System|Markdown-Memory-System]]** — How `MEMORY.md`, topic `.md` files, AI memory tools, and the `⌘M` Memory Manager work.
 - **[[Tools and Safety|Tools-and-Safety]]** — Local tool schemas, approval prompts, tool call history, and sandboxing rules.
 - **[[CLI Reference|CLI-Reference]]** — Flags, piping, single-shot mode, and interactive slash commands.
-- **[[Building and Testing|Building-and-Testing]]** — Xcode schemes, CLI/GUI installation, `llama.xcframework`, and running all 48 XCTests.
+- **[[Building and Testing|Building-and-Testing]]** — Xcode schemes, CLI/GUI installation, `llama.xcframework`, and running all 50 XCTests.
 
 ---
 

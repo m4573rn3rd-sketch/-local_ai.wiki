@@ -59,6 +59,7 @@ Both the **left Conversations sidebar (`⌘\`)** and the **right Model Controls 
 - **History… (`⌘Y`)** — Opens the **History Manager** with two tabs:
   - **Conversations** — Browse auto-saved chat sessions (`~/Documents/LocalAI/history/history.json`), **Resume** any past session, **Export**, **Import**, or **Delete** entries.
   - **Tool Calls** — Chronological audit log of every local tool execution (`Allowed`, `Auto-approved`, `Denied`, `Cancelled`) with preview, timestamp, and **Clear Tool Log**.
+- **LLM → Train… (`⇧⌘T`)** — Opens the dedicated **Swift `.gguf` Model Trainer** window to train your own custom Llama-architecture `.gguf` model 100% natively in Swift + Apple Accelerate BLAS (from pasted text, `.txt`/`.md`/`.jsonl`, Markdown Memory, or Chat History), view a live cross-entropy loss chart & generation preview, export a valid GGUF v3 file via `llama.xcframework`, and load it straight into `LocalAI.app` on Metal.
 - **Memory Files (`.md`)… (`⌘M`)** — Opens the persistent Markdown memory editor (`~/Documents/LocalAI/memory/`).
 - **Open Memory Folder in Finder** — Reveals your `.md` memory directory.
 - **Enable Local Tool-Calling / Enable Thinking / Auto-Approve Memory Tools** — Live checkboxes synced with the active session.
@@ -70,6 +71,16 @@ Both the **left Conversations sidebar (`⌘\`)** and the **right Model Controls 
 - **Local AI Help (`⌘?`)** — Opens the native in-app Help Guide covering Local & Cloud Models, Right Model Controls & Token Usage, File Attachments, Light/Dark Appearance, Markdown Memory, Folders, Voice Input & Spoken Responses, Tools/History/Import/Export, and Keyboard Shortcuts.
 - **Open GitHub Wiki** — Opens this wiki in your default browser.
 - **Open LocalAI Memory Folder** — Opens `~/Documents/LocalAI/memory/` in Finder.
+
+---
+
+## External MCP Servers (Model Context Protocol)
+
+Connect `LocalAI.app` to any external **Streamable-HTTP MCP (JSON-RPC 2.0)** server (for example a Raspberry Pi or LAN host serving an LLM):
+
+- Open **Settings (`⌘,`) → External MCP Servers** to add a server's Name, MCP URL (e.g. `http://192.168.1.205:8090/mcp`), optional Bearer API key, and model name, then click **Test** (runs MCP `initialize`, `tools/list`, and `/v1/models` discovery).
+- Select any configured MCP server from the top **Model** dropdown (**External MCP Servers**) to stream chat directly with the model it is serving, switch models served by that host, track MCP token usage, and invoke remote MCP tools from the right **Model Controls** panel (`⌥⌘\`).
+- Server configurations are stored privately (`0600`) in `~/Library/Application Support/LocalAI/mcp_servers.json`.
 
 ---
 
@@ -125,6 +136,7 @@ Open **Settings (`⌘,`) → Voice & Audio** to talk with Local AI using 100% na
 | :--- | :--- |
 | `⌘ \` | Show / Hide Conversations & Folders Sidebar |
 | `⌥ ⌘ \` | Show / Hide Right Model Controls Panel |
+| `⇧ ⌘ T` | Open Swift `.gguf` Trainer Window (`Tools → LLM → Train`) |
 | `⌘ U` | Attach Files (Text, Code, PDF, Images) |
 | `⇧ ⌘ N` | Create New Conversation Folder |
 | `⇧ ⌘ D` | Toggle Light / Dark Mode |
