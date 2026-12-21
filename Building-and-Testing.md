@@ -2,9 +2,9 @@
 
 ## Requirements
 
-- macOS 14+ on Apple Silicon (Metal GPU)
-- Xcode 16+ (Swift 6)
-- At least one `.gguf` model in `~/Downloads/source/llm_modles/` (default: `Qwen3.5-4B-Q4_K_M.gguf`)
+- **macOS:** macOS 14+ on Apple Silicon (Metal GPU), Xcode 16+ (Swift 6)
+- **Linux ARM64 (CLI & MCP Server):** Swift 6 toolchain (`swift build` / `swift test`), `libllama` built from `llama.cpp`, optional `sd-cli` (`stable-diffusion.cpp`) for remote MCP image generation
+- **Models:** At least one `.gguf` model in your configured LLM Models folder (default: `~/Downloads/source/llm_modles/`, default model: `Qwen3.5-4B-Q4_K_M.gguf`)
 
 ## Opening in Xcode
 
@@ -14,16 +14,16 @@ open ~/Code/local_ai/local_ai.xcodeproj
 
 Choose a scheme:
 - **`LocalAIGUI` + `⌘R`** — Build & launch **`LocalAI.app`** (SwiftUI GUI).
-- **`local_ai` + `⌘R`** — Build **`local-ai`** CLI and launch it in a clean macOS Terminal window via `scripts/run-in-terminal.sh`.
+- **`local_ai` + `⌘R`** — Build **`local-ai`** CLI and launch it in a clean macOS Terminal window.
 - **`local_ai (LLDB)` + `⌘R`** — Debug the CLI directly inside Xcode with breakpoints.
-- **`⌘U` (any scheme)** — Run all **50 XCTest** unit & regression tests.
+- **`⌘U` (any scheme)** — Run all **56 macOS XCTest** unit & regression tests.
 
-## Building & Installing from Terminal
+## Building & Installing from Terminal (macOS)
 
 ```sh
 cd ~/Code/local_ai
 
-# 1. Run all 50 unit tests
+# 1. Run all 56 macOS unit & regression tests
 xcodebuild test -project local_ai.xcodeproj -scheme local_ai -destination 'platform=macOS,arch=arm64'
 
 # 2. Build & install LocalAI.app
@@ -31,7 +31,7 @@ xcodebuild -project local_ai.xcodeproj -scheme LocalAIGUI -configuration Release
 rm -rf ~/Applications/LocalAI.app
 cp -R build/Build/Products/Release/LocalAI.app ~/Applications/LocalAI.app
 
-# 3. Build & install local-ai CLI
+# 3. Build & install local-ai CLI + Built-in MCP Server
 xcodebuild -project local_ai.xcodeproj -scheme local_ai -configuration Release -destination 'platform=macOS,arch=arm64' -derivedDataPath build build
 mkdir -p ~/.local/bin ~/.local/lib
 rm -rf ~/.local/lib/llama.framework
@@ -40,29 +40,24 @@ install -m 755 build/Build/Products/Release/local-ai ~/.local/bin/local-ai
 rm -rf build
 ```
 
-## Rebuilding `llama.xcframework` from Source
-
-If you update `~/Downloads/source/llama.cpp`, rebuild the embedded framework with:
+## Building & Testing on Linux ARM64 (SwiftPM)
 
 ```sh
-cd ~/Code/local_ai
-./scripts/build-llama-xcframework.sh
+cd ~/local_ai
+swift test
+swift build -c release
+.build/release/local-ai --serve-mcp --port 8090 --ctx-size 4096
 ```
 
-## Packaging a Release (`.dmg` & `.tar.gz`)
+## Test Suite Overview (60 Automated Tests)
 
-```sh
-cd ~/Code/local_ai
-./scripts/package-release.sh
-```
-
-Outputs `LocalAI-<version>-macos-arm64.dmg`, `local-ai-<version>-macos-arm64.tar.gz`, and `SHA256SUMS.txt` into `dist/`.
-
-## Test Suite Overview (50 Tests)
-
-- **`CLIOptionsTests` (9 tests)** — Argument parsing, `--` passthrough, temperature/URL/context validation, version metadata.
-- **`ToolsTests` (9 tests)** — `write_file`, `read_file` line ranges, `list_dir` sorting, `run_command` stdout/stderr/exit codes, previews, confirmation prompts.
-- **`MemoryStoreTests` (13 tests)** — `MEMORY.md` & topic `.md` creation, path-traversal blocking (`../`), `forget_memory`, context truncation guard, full tool workflow, `ChatHistoryStore` session/tool-log persistence & `.md`/`.json` import/export, conversation folders/sorting/pinning & legacy decoding, `VoiceController` speech sanitizer & streaming sentence buffer, `ExternalAPISettingsStore` (`0600` key storage) & Gemini/OpenAI/Claude payload builders, `ChatAttachment` & multimodal payload encoding, `TokenUsageLedger`, `MCPSettingsStore` & JSON-RPC endpoint normalization, plus full Swift `.gguf` training → GGUF v3 export → `NativeLlamaActor` Metal load & inference round-trip.
-- **`QwenChatFormatterTests` (7 tests)** — Multi-model chat template auto-detection & rendering (`Qwen/ChatML`, `Google Gemma`, `Microsoft Phi-4`, `Llama 3`), thinking mode, streaming `<think>` splitter, XML & JSON `<tool_call>` parsing.
+### macOS XCTest Suite (`local_aiTests` — 56 Tests)
+- **`CLIOptionsTests` (9 tests)** — Argument parsing, `--` passthrough, `--serve-mcp`, temperature/URL/context validation, version metadata.
+- **`ToolsTests` (9 tests)** — `write_file` (including parent-is-a-file guard), `read_file` line ranges, `list_dir` sorting, `run_command` stdout/stderr/exit codes, previews, confirmation prompts.
+- **`MemoryStoreTests` (19 tests)** — `MEMORY.md` & topic `.md` creation, path-traversal blocking (`../`), `forget_memory`, context truncation guard, full tool workflow, `ChatHistoryStore` session/tool-log persistence & `.md`/`.json` import/export, nested color-coded folders (`FolderTabColorPreset` / `colorHex`), `#tag` persistence & filtering, `StorageLocations` persistence, `SubConversation` & `WorkspaceStateStore` persistence, Cross-Model context handoff, `MediaLibraryStore` & Media Mode, `VoiceController` speech sanitizer & streaming sentence buffer, `ExternalAPISettingsStore` (`0600` key storage) & Gemini/OpenAI/Claude/Nano Banana payload builders, `AgyCLIClient` NDJSON streaming & `agy models` parser, `ChatAttachment` & multimodal payload encoding, `TokenUsageLedger`, `MCPSettingsStore` & JSON-RPC / `/v1/images/generations` endpoints, plus full Swift `.gguf` training → GGUF v3 export → `NativeLlamaActor` Metal load & inference round-trip.
+- **`QwenChatFormatterTests` (7 tests)** — Multi-model chat template auto-detection & rendering (`Qwen/ChatML`, `Google Gemma`, `Microsoft Phi-4`, `Llama 3`), thinking mode, streaming `<think>` splitter, XML & JSON `<tool_call>` parsing, truncated `<tool_call>` stripping.
 - **`ChatClientTests` (4 tests)** — SSE streaming, chunked tool-call reassembly, HTTP & SSE error surfacing.
 - **`AgentAndServerTests` (8 tests)** — `ModelStore`, `ConversationStore`, stats formatting, multi-round `TurnRunner` tool loops.
+
+### Linux ARM64 SwiftPM Suite (`LocalAILinuxTests` — 4 Tests)
+- Cross-platform CLI parsing, Markdown memory & tool execution, and 100% Swift MCP Server JSON-RPC / OpenAI-compatible HTTP routes & image generation endpoint validation.
