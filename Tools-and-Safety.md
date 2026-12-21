@@ -2,7 +2,7 @@
 
 `local_ai` supports native tool-calling across both **Local Metal models** (Qwen3.5 XML & JSON tool-call formats) and **Cloud APIs** (Google Gemini with `thoughtSignature` pass-through, OpenAI ChatGPT `tool_calls`, and Anthropic Claude `tool_use`/`tool_result`) in **`LocalAI.app`** and **`local-ai` CLI**.
 
-![LocalAI.app Chat with Tool Execution](images/localai-chat.png)
+![LocalAI.app Chat with Tool Execution](images/localai-chat.gif)
 
 ## Available Tools
 

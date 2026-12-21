@@ -20,28 +20,34 @@
 
 ---
 
-## Screenshots
+## Screenshots & GIFs
+
+### 3-Pane Workspace — Dark & Light Mode (`⇧⌘D`) (Animated GIF)
+![LocalAI.app Dark and Light Mode 3-Pane Workspace](images/localai-themes.gif)
+
+### Media Generation Mode & Media Manager Studio (`⇧⌘I`) (Animated GIF)
+![LocalAI.app Media Generation Mode and Media Manager](images/localai-media-workflow.gif)
 
 ### Native macOS App (`LocalAI.app` — Dark Mode, 3-Pane Workspace)
-![LocalAI.app Dark Mode 3-Pane Workspace](images/localai-chat.png)
+![LocalAI.app Dark Mode 3-Pane Workspace](images/localai-chat.gif)
 
 ### Native macOS App (`LocalAI.app` — Light Mode)
-![LocalAI.app Light Mode](images/localai-chat-light.png)
+![LocalAI.app Light Mode](images/localai-chat-light.gif)
 
 ### Media Generation Mode — Inline Artwork & Adaptive Media Controls
-![LocalAI.app Media Generation Mode](images/localai-media-mode.png)
+![LocalAI.app Media Generation Mode](images/localai-media-mode.gif)
 
 ### Media Manager Studio (`Tools → Media → Manager…` / `⇧⌘I`)
-![LocalAI Media Manager Studio](images/localai-media-manager.png)
+![LocalAI Media Manager Studio](images/localai-media-manager.gif)
 
 ### Settings — Appearance, Storage Locations, Voice & External APIs (`⌘,`)
-![LocalAI Settings, Storage Locations, Voice & External APIs](images/localai-settings.png)
+![LocalAI Settings, Storage Locations, Voice & External APIs](images/localai-settings.gif)
 
 ### Persistent Markdown (`.md`) Memory Manager (`⌘M`)
-![LocalAI Markdown Memory Manager](images/localai-memory.png)
+![LocalAI Markdown Memory Manager](images/localai-memory.gif)
 
 ### Command Line Interface (`local-ai`)
-![local-ai CLI](images/localai-cli.png)
+![local-ai CLI](images/localai-cli.gif)
 
 ---
 

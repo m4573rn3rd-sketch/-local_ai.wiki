@@ -27,7 +27,7 @@
 | **New Conversation Button** (`square.and.pencil`) | `⌘ K` | Archives the active chat to History and starts a fresh chat inside the currently selected folder. |
 | **Right Inspector Toggle** (`sidebar.right`) | `⌥ ⌘ \` | Shows or collapses the right-hand adaptive **Model Controls / Media Controls** inspector. |
 
-![LocalAI.app Dark Mode 3-Pane Workspace](images/localai-chat.png)
+![LocalAI.app Dark Mode 3-Pane Workspace](images/localai-chat.gif)
 
 ---
 
@@ -63,7 +63,7 @@
   - **Live Mic Button (`⌘L`):** Shown when Voice Input is enabled, with an animated audio level indicator.
   - **Send / Generate / Stop (`⌘.`) Button:** Sends the prompt, triggers Media generation (sparkle button in Media Mode), or turns into a red square Stop button (`⌘.`) during active streaming.
 
-![LocalAI.app Media Generation Mode](images/localai-media-mode.png)
+![LocalAI.app Media Generation Mode](images/localai-media-mode.gif)
 
 ---
 
@@ -101,9 +101,9 @@ The right panel adapts automatically to the active mode and backend:
   - **Built-in & External MCP Servers:** Start/stop the app's built-in 100% Swift MCP Server, or add external Streamable-HTTP MCP servers (URL, optional Bearer token, model, **Test** button for `initialize` / `tools/list` / `/v1/models` + image capability probe).
   - **Curated GGUF Model Downloader & Custom URL:** One-click Hugging Face downloads (`Qwen3.5-4B`, `Microsoft Phi-4-mini`, `Google Gemma 3n E2B/E4B`) or any custom `.gguf` URL with progress bars, **Cancel**, **Use**, and **Delete**.
 
-![LocalAI Media Manager Studio](images/localai-media-manager.png)
+![LocalAI Media Manager Studio](images/localai-media-manager.gif)
 
-![LocalAI Settings, Storage Locations, Voice & External APIs](images/localai-settings.png)
+![LocalAI Settings, Storage Locations, Voice & External APIs](images/localai-settings.gif)
 
 ---
 

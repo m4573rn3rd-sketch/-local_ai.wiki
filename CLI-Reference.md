@@ -2,7 +2,7 @@
 
 `local-ai` runs your `.gguf` model directly in-process on Apple Silicon Metal with streaming tokens, optional thinking output, confirmation-gated tools, and persistent `.md` memory.
 
-![local-ai CLI](images/localai-cli.png)
+![local-ai CLI](images/localai-cli.gif)
 
 ## Command-Line Flags
 

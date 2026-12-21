@@ -2,7 +2,7 @@
 
 `local_ai` gives your local LLM persistent, human-readable memory stored as plain **Markdown (`.md`)** files on your Mac. Both **`LocalAI.app`** and **`local-ai` CLI** share the exact same memory folder.
 
-![LocalAI Markdown Memory Manager](images/localai-memory.png)
+![LocalAI Markdown Memory Manager](images/localai-memory.gif)
 
 ## Where Memory Is Stored
 
